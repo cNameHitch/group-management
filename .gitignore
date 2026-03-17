@@ -1,13 +1,12 @@
 node_modules/
 lib/
 lib-test/
-dist/
-*.js.map
 coverage/
 .tsbuildinfo
 .DS_Store
 .idea/
-agent-roster.md
-implementation-guide.md
-prompt.md
-feedback/
+priv-docs/
+
+# dist — commit JS bundles but not sourcemaps or declarations
+dist/**/*.js.map
+dist/**/*.d.ts
