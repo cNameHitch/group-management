@@ -275,4 +275,4 @@ Check the job summary for "skipped" or "failed" members:
 
 ## License
 
-Unlicensed. This project has no license file yet.
+This project is licensed under the [MIT License](LICENSE).
