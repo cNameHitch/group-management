@@ -1,0 +1,58 @@
+name: 'Group Sync'
+description: 'Sync Google Groups membership to GitHub Teams and Slack User Groups'
+inputs:
+  google_group_email:
+    description: 'Email address of the Google Group to sync from'
+    required: true
+  google_service_account_key:
+    description: 'Base64-encoded GCP service account JSON with domain-wide delegation'
+    required: true
+  google_admin_email:
+    description: 'Admin email to impersonate for Google Admin SDK access'
+    required: true
+  github_org:
+    description: 'GitHub organization slug'
+    required: false
+    default: ''
+  github_team_slug:
+    description: 'GitHub team slug within the organization'
+    required: false
+    default: ''
+  github_token:
+    description: 'GitHub token with org:members read/write scope'
+    required: false
+    default: ''
+  slack_token:
+    description: 'Slack bot token with usergroups:read/write and users:read.email scopes'
+    required: false
+    default: ''
+  slack_usergroup_handle:
+    description: 'Slack user group handle (without @ prefix)'
+    required: false
+    default: ''
+  identity_map:
+    description: 'JSON object mapping Google emails to platform-specific identifiers'
+    required: false
+    default: '{}'
+  dry_run:
+    description: 'If true, log planned changes without applying them'
+    required: false
+    default: 'false'
+  sync_github:
+    description: 'Set to "false" to disable GitHub sync entirely'
+    required: false
+    default: 'true'
+  sync_slack:
+    description: 'Set to "false" to disable Slack sync entirely'
+    required: false
+    default: 'true'
+  removal_threshold_percent:
+    description: 'Abort sync if removal percentage exceeds this value (default: 50, set to 100 to disable)'
+    required: false
+    default: '50'
+outputs:
+  sync_summary:
+    description: 'JSON-encoded SyncSummary object'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

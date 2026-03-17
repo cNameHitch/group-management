@@ -1,0 +1,9 @@
+node_modules/
+lib/
+lib-test/
+dist/
+*.js.map
+coverage/
+.tsbuildinfo
+.DS_Store
+.idea/
