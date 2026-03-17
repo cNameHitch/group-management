@@ -7,3 +7,7 @@ coverage/
 .tsbuildinfo
 .DS_Store
 .idea/
+agent-roster.md
+implementation-guide.md
+prompt.md
+feedback/
